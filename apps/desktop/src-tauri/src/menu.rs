@@ -22,7 +22,9 @@ pub const EVENT: &str = "menu://action";
 
 /// Items whose action the host performs itself.
 pub const QUIT: &str = "app.quit";
+#[cfg(target_os = "macos")]
 const RECENT: &str = "file.recent";
+#[cfg(any(target_os = "macos", test))]
 const RECENT_CLEAR: &str = "file.recent_clear";
 const RECENT_PREFIX: &str = "recent:";
 const HELP_GUIDES: &str = "help.guides";
@@ -288,6 +290,7 @@ pub fn recent_project(menu_id: &str) -> Option<&str> {
 #[derive(Debug, Default)]
 pub struct QuitGuard {
     unsaved: AtomicBool,
+    #[cfg(target_os = "macos")]
     prompting: AtomicBool,
     confirmed: AtomicBool,
 }
