@@ -35,14 +35,17 @@ binary is native to the target architecture. See [macOS packaging](./macos-packa
 Use synthetic fixtures generated from FFmpeg test patterns and tones. For HEVC
 generation use an independent FFmpeg with `libx265` installed. It is a fixture
 generator only. Every import, proxy, render, and verification below uses the
-packaged FFmpeg/FFprobe under `Contents/Resources/runtime/tools`.
+packaged FFmpeg/FFprobe under `Contents/Resources/runtime/tools`. The locked
+`media-matrix` group installs the test dependencies for this matrix.
+OpenTimelineIO is used by the separate export-format tests.
 
 ```bash
 export OWM_FFMPEG="/absolute/path/to/runtime/tools/ffmpeg"
 export OWM_FFPROBE="/absolute/path/to/runtime/tools/ffprobe"
 export OWM_FIXTURE_FFMPEG="/absolute/path/to/fixture-generator/ffmpeg"
 export OWM_MACOS_MEDIA_REPORT="/absolute/path/to/media-parity-report.json"
-OWM_REQUIRE_FFMPEG=1 uv run --locked --directory services/media-worker pytest \
+OWM_REQUIRE_FFMPEG=1 uv run --locked --no-dev --group media-matrix \
+  --directory services/media-worker pytest \
   tests/render tests/media/test_macos_media.py tests/media/test_derived.py \
   tests/media/test_render.py tests/media/test_vertical_render.py
 ```

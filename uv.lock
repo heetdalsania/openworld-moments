@@ -760,6 +760,11 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+media-matrix = [
+    { name = "httpx2" },
+    { name = "numpy" },
+    { name = "pytest" },
+]
 packaging = [
     { name = "playwright" },
     { name = "pyinstaller" },
@@ -784,6 +789,11 @@ dev = [
     { name = "opentimelineio", specifier = ">=0.17,<0.19" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.3" },
+]
+media-matrix = [
+    { name = "httpx2", specifier = ">=2.16.0" },
+    { name = "numpy", specifier = ">=2.5,<3" },
+    { name = "pytest", specifier = ">=9.2.0" },
 ]
 packaging = [
     { name = "playwright", specifier = "==1.64.1" },
