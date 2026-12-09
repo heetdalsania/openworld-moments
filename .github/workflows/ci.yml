@@ -273,7 +273,7 @@ jobs:
             export OPENSSL_DIR="$GITHUB_WORKSPACE/output/packaging/openssl-x86_64"
             export OPENSSL_STATIC=1 MACOSX_DEPLOYMENT_TARGET=14.0
           fi
-          uv sync --locked --all-packages --group packaging
+          uv sync --locked --all-packages --no-dev --group packaging --group media-matrix
           uv run --no-sync --directory services/media-worker pytest \
             tests/render tests/media/test_macos_media.py tests/media/test_derived.py \
             tests/media/test_render.py tests/media/test_vertical_render.py
