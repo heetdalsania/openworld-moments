@@ -356,7 +356,7 @@ jobs:
         with:
           path: output/packaging/media
           key: windows-x64-media-${{ hashFiles('scripts/windows/sources.json', 'scripts/windows/build-media.sh') }}
-      - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e
+      - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e
         if: steps.media-cache.outputs.cache-hit != 'true'
         with:
           msystem: MINGW64
